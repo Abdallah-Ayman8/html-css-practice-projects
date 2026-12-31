@@ -1,0 +1,1144 @@
+/* ==========================================================================
+   Verve Goods — Orders dashboard
+   Plain CSS, no JavaScript. The sections below follow the order the page is
+   read: colours and base styles, the shell, the sidebar, the top bar, the
+   shared card, the four figure cards, the revenue chart, the category card,
+   the orders table, top products, tasks, and finally the responsive rules.
+   ========================================================================== */
+
+
+/* 1. Colours, type and base ------------------------------------------------ */
+
+:root {
+  /* surfaces */
+  --page: #F4F6F8;
+  --card: #FFFFFF;
+  --line: #E3E8EF;
+  --soft: #F8FAFC;
+
+  /* ink */
+  --ink: #0B1C30;
+  --muted: #464555;
+
+  /* accents, taken from the design system the page was drawn in */
+  --primary: #4F46E5;
+  --primary-soft: #F2EFFF;
+  --secondary: #58579B;
+  --green: #1B7A3D;
+  --orange: #B4550A;
+
+  /* status pills */
+  --paid-bg: #C5FFC8;
+  --paid-ink: #006E2D;
+  --pending-bg: #FFEDE3;
+  --pending-ink: #904D00;
+  --shipped-bg: #F2EFFF;
+  --shipped-ink: #0F0069;
+  --refunded-bg: #FFEDEA;
+  --refunded-ink: #93000B;
+
+  --radius: 6px;
+  --radius-lg: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* 2. The shell: a fixed sidebar and the column of content beside it -------- */
+
+.app {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.main {
+  min-width: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+
+/* 3. Sidebar --------------------------------------------------------------- */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px 16px;
+  background: var(--card);
+  border-right: 1px solid var(--line);
+}
+
+/* brand block: purple tile, name, subtitle */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--primary);
+  color: #fff;
+  flex: none;
+}
+
+.brand__mark svg {
+  width: 20px;
+  height: 20px;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  min-width: 0;
+}
+
+.brand__name {
+  font-family: "Alata", sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+}
+
+.brand__sub {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* the nav list, and the settings link that shares its look */
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.nav__item:hover {
+  background: var(--soft);
+}
+
+.nav__icon {
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+  flex: none;
+}
+
+/* the open page wears a soft indigo pill and an indigo icon */
+.nav__item.is-active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.nav__item.is-active .nav__icon {
+  color: var(--primary);
+}
+
+.nav__badge {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* settings sits at the bottom, above the signed-in account */
+.sidebar__foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px 0;
+  border-top: 1px solid var(--line);
+}
+
+.account__photo {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+
+.account__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+  min-width: 0;
+}
+
+.account__name {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.account__email {
+  font-size: 11px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.account__more {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  color: var(--muted);
+  flex: none;
+}
+
+
+/* 4. Top bar --------------------------------------------------------------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.topbar__title {
+  font-family: "Alata", sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.topbar__tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* search field */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  min-width: 0;
+}
+
+.search__icon {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  flex: none;
+}
+
+.search__input {
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  width: 240px;
+  min-width: 0;
+}
+
+.search__input::placeholder {
+  color: #8A9099;
+}
+
+/* date range button */
+.daterange {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.daterange__icon {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+
+.daterange__caret {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+
+.bell {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.bell svg {
+  width: 18px;
+  height: 18px;
+}
+
+
+/* 5. The card every panel sits in ----------------------------------------- */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.card__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.card__title {
+  font-family: "Alata", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.card__sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.card__total {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+
+/* 6. The four figures across the top -------------------------------------- */
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.kpi {
+  padding: 16px 18px;
+}
+
+.kpi__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kpi__label {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.delta {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.delta--up {
+  background: var(--paid-bg);
+  color: var(--paid-ink);
+}
+
+.delta--down {
+  background: var(--refunded-bg);
+  color: var(--refunded-ink);
+}
+
+.kpi__body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.kpi__value {
+  font-family: "Alata", sans-serif;
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+/* the little trend lines beside each figure */
+.spark {
+  width: 96px;
+  height: 34px;
+  flex: none;
+}
+
+.spark polyline {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.spark--up polyline {
+  stroke: var(--green);
+}
+
+.spark--line polyline {
+  stroke: var(--primary);
+}
+
+.spark--down polyline {
+  stroke: #D93025;
+}
+
+
+/* 7. Revenue chart --------------------------------------------------------- */
+
+.charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 375px;
+  gap: 16px;
+}
+
+.legend {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.legend__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.legend__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.legend__dot--current {
+  background: var(--primary);
+}
+
+.legend__dot--previous {
+  background: #9AA1AC;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart__grid line {
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.chart__ylabels text,
+.chart__xlabels text {
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+.chart__ylabels text {
+  text-anchor: end;
+}
+
+.chart__area {
+  fill: url("#revenue-fill");
+}
+
+.chart__line {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart__line--previous {
+  stroke: #9AA1AC;
+  stroke-dasharray: 4 4;
+  stroke-width: 1.6;
+}
+
+.chart__dots circle {
+  fill: #fff;
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+
+
+/* 8. Sales by category ---------------------------------------------------- */
+
+.category {
+  display: flex;
+  flex-direction: column;
+}
+
+/* the ring is four dashes on one circle, drawn with stroke-dasharray */
+.donut {
+  position: relative;
+  width: 140px;
+  margin: 4px auto 18px;
+}
+
+.donut__ring {
+  display: block;
+  width: 140px;
+  height: 140px;
+  transform: rotate(-90deg);
+}
+
+.donut__track {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 22;
+}
+
+.donut__slice {
+  fill: none;
+  stroke-width: 22;
+}
+
+.donut__slice--homeware {
+  stroke: var(--primary);
+  stroke-dasharray: 137.2 189.5;
+  stroke-dashoffset: 0;
+}
+
+.donut__slice--apparel {
+  stroke: var(--secondary);
+  stroke-dasharray: 91.5 235.2;
+  stroke-dashoffset: -137.2;
+}
+
+.donut__slice--lighting {
+  stroke: var(--green);
+  stroke-dasharray: 58.8 267.9;
+  stroke-dashoffset: -228.7;
+}
+
+.donut__slice--textiles {
+  stroke: var(--orange);
+  stroke-dasharray: 39.2 287.5;
+  stroke-dashoffset: -287.5;
+}
+
+.donut__label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.donut__value {
+  font-family: "Alata", sans-serif;
+  font-size: 18px;
+}
+
+.donut__note {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.catlist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.catlist__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.catlist__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.catlist__dot--homeware {
+  background: var(--primary);
+}
+
+.catlist__dot--apparel {
+  background: var(--secondary);
+}
+
+.catlist__dot--lighting {
+  background: var(--green);
+}
+
+.catlist__dot--textiles {
+  background: var(--orange);
+}
+
+.catlist__name {
+  color: var(--ink);
+}
+
+.catlist__share {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+
+/* 9. Recent orders -------------------------------------------------------- */
+
+.lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 375px;
+  gap: 16px;
+  align-items: start;
+}
+
+.lower__side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.orders {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.card__head--orders {
+  margin-bottom: 10px;
+}
+
+/* the filter tabs are labels only: nothing is wired up without JavaScript */
+.filters {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+.filters__tab {
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.filters__tab.is-active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 500;
+}
+
+/* the table */
+.table-wrap {
+  min-width: 0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* order numbers are the one place the mono face appears */
+.table__id {
+  font-family: "Red Hat Mono", monospace;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.table__amount {
+  white-space: nowrap;
+}
+
+/* the date column is narrow, so "Dec 30, 2026" wraps onto two lines */
+.table td:nth-child(4) {
+  width: 76px;
+  white-space: normal;
+}
+
+.table__more {
+  text-align: right;
+  color: var(--muted);
+  width: 32px;
+}
+
+.dots {
+  letter-spacing: 1px;
+}
+
+/* status pills */
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pill--paid {
+  background: var(--paid-bg);
+  color: var(--paid-ink);
+}
+
+.pill--pending {
+  background: var(--pending-bg);
+  color: var(--pending-ink);
+}
+
+.pill--shipped {
+  background: var(--shipped-bg);
+  color: var(--shipped-ink);
+}
+
+.pill--refunded {
+  background: var(--refunded-bg);
+  color: var(--refunded-ink);
+}
+
+/* footer of the orders card: count on the left, pages on the right */
+.orders__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  margin-top: auto;
+}
+
+.orders__count {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pager__btn {
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.pager__btn--off {
+  color: #A9B0B9;
+}
+
+.pager__page {
+  min-width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+}
+
+.pager__page.is-active {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 500;
+}
+
+.pager__gap {
+  padding: 0 2px;
+}
+
+
+/* 10. Top products -------------------------------------------------------- */
+
+.toplist {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* each row is a small grid: photo, name and count on top, bar underneath */
+.toplist__row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  row-gap: 6px;
+  align-items: center;
+}
+
+.toplist__photo {
+  grid-row: 1 / span 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: var(--soft);
+}
+
+.toplist__name {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toplist__units {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.toplist__bar {
+  grid-column: 2 / span 2;
+  display: block;
+  height: 4px;
+  border-radius: 999px;
+  background: #EDF0F4;
+  overflow: hidden;
+}
+
+.toplist__fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+}
+
+
+/* 11. Tasks --------------------------------------------------------------- */
+
+.tasks__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tasks__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tasks__box {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+  flex: none;
+}
+
+.tasks__label {
+  font-size: 13px;
+}
+
+/* a ticked task is struck through and greyed back */
+.tasks__box:checked + .tasks__label {
+  text-decoration: line-through;
+  color: #8A9099;
+}
+
+
+/* 12. Smaller screens ----------------------------------------------------- */
+
+/* two columns of figures before the sidebar gives way */
+@media (max-width: 1180px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .charts,
+  .lower {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* the sidebar becomes a strip across the top */
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    /* the sidebar is a strip up here, so it must not stretch to fill the
+       viewport and leave a gap above the content */
+    min-height: 0;
+  }
+
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 14px 16px;
+    gap: 14px;
+  }
+
+  .nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .nav__item {
+    padding: 7px 10px;
+    font-size: 13px;
+    background: var(--soft);
+  }
+
+  .nav__item.is-active {
+    background: var(--primary-soft);
+  }
+
+  .sidebar__foot {
+    margin-top: 0;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .account {
+    margin-left: auto;
+    border-top: 0;
+    padding: 0;
+  }
+}
+
+/* one column of figures, and the table turns into a stack of small cards */
+@media (max-width: 640px) {
+  .main {
+    padding: 14px;
+    gap: 14px;
+  }
+
+  .kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topbar__title {
+    font-size: 20px;
+  }
+
+  .topbar__tools {
+    width: 100%;
+  }
+
+  .search {
+    flex: 1 1 100%;
+  }
+
+  .search__input {
+    width: 100%;
+  }
+
+  .daterange {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .card__head {
+    flex-wrap: wrap;
+  }
+
+  .legend {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .filters {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  /* the table: each row becomes its own block with the column name beside
+     the value, so nothing has to scroll sideways */
+  .table thead {
+    display: none;
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+    width: 100%;
+  }
+
+  .table tr {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+
+  .table td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 3px 0;
+    border-bottom: 0;
+    text-align: right;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    font-size: 12px;
+    color: var(--muted);
+    text-align: left;
+    flex: none;
+  }
+
+  .table .table__more {
+    display: none;
+  }
+
+  /* the date fits on one line again once the row is a block */
+  .table td:nth-child(4) {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .orders__foot {
+    justify-content: center;
+  }
+
+  .pager {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

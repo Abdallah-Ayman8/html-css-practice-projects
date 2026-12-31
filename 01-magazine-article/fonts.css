@@ -1,0 +1,29 @@
+/* Web fonts, stored in fonts/ so the page also works offline.
+
+   Crimson Pro and Commissioner are variable fonts: one file covers
+   every weight, which is why the weight below is a range.
+   Both are licensed under the SIL Open Font License. */
+
+@font-face {
+  font-family: "Crimson Pro";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/crimson-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Crimson Pro";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/crimson-400i.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Commissioner";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("fonts/commissioner-400.woff2") format("woff2");
+}

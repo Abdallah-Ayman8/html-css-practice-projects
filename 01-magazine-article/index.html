@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The layout bug that taught me how the box model really works - GRAIN</title>
+  <meta name="description" content="Why a single misplaced percentage width inside a nested flex container forced me to unlearn ten years of mental shortcuts about padding, borders, and intrinsic sizing.">
+
+  <!--
+    Fonts: the design uses Crimson Pro (serif) and Commissioner (sans).
+    The font files live in fonts/ and are loaded by fonts.css, so the page
+    looks the same offline and no external request is needed.
+  -->
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ Site header ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+
+      <a class="wordmark" href="#">GRAIN</a>
+
+      <nav class="site-nav" aria-label="Sections">
+        <a class="site-nav__link is-active" href="#" aria-current="page">CSS</a>
+        <a class="site-nav__link" href="#">Layout</a>
+        <a class="site-nav__link" href="#">Typography</a>
+        <a class="site-nav__link" href="#">Systems</a>
+        <a class="site-nav__link" href="#">Craft</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="icon-button" type="button" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"></circle>
+            <line x1="16" y1="16" x2="21" y2="21"></line>
+          </svg>
+        </button>
+        <a class="button" href="#subscribe">Subscribe</a>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ Article ============ -->
+    <article>
+
+      <!-- Article header: category, title, standfirst, byline -->
+      <header class="article-header">
+        <div class="container">
+          <p class="eyebrow">CSS</p>
+
+          <h1 class="article-title">The layout bug that taught me how the box model really works</h1>
+
+          <p class="article-dek">Why a single misplaced percentage width inside a nested flex container forced me to unlearn ten years of mental shortcuts about padding, borders, and intrinsic sizing.</p>
+
+          <div class="byline">
+            <div class="byline__author">
+              <img class="avatar" src="img/author.jpg" alt="" width="44" height="44">
+              <div>
+                <p class="byline__name">Clara Lindholm</p>
+                <p class="byline__meta">
+                  <time datetime="2026-10-14">October 14, 2026</time>
+                  <span aria-hidden="true">·</span>
+                  <span>7 min read</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="byline__tools">
+              <button class="icon-button" type="button" aria-label="Copy link">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"></path>
+                  <path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"></path>
+                </svg>
+              </button>
+              <button class="icon-button" type="button" aria-label="Share">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="18" cy="5" r="2.5"></circle>
+                  <circle cx="6" cy="12" r="2.5"></circle>
+                  <circle cx="18" cy="19" r="2.5"></circle>
+                  <line x1="8.2" y1="10.8" x2="15.8" y2="6.2"></line>
+                  <line x1="8.2" y1="13.2" x2="15.8" y2="17.8"></line>
+                </svg>
+              </button>
+              <button class="icon-button" type="button" aria-label="Save for later">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 4h12v17l-6-4-6 4z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Lead image -->
+      <figure class="hero">
+        <div class="container">
+          <img src="img/hero.jpg" alt="A desk covered with design books, swatch cards and printed sheets." width="1196" height="560">
+          <figcaption>Physical proportion studies on uncoated cotton stock. Photograph by GRAIN Studio.</figcaption>
+        </div>
+      </figure>
+
+      <!-- Body: reading column + contents sidebar -->
+      <div class="container">
+        <div class="article-layout">
+
+          <div class="article-body">
+
+            <p>Every front-end engineer keeps a quiet mental ledger of bugs that humbled them. Mine arrived on a Tuesday afternoon while adjusting a two-column editorial index. A sidebar that measured exactly 280 pixels in design kept pushing the main reading column past the right edge of the viewport - by four pixels. Not forty, not a hundred. Four.</p>
+
+            <p>Those four pixels belonged to a pair of 2-pixel hairline borders on an inner code preview. Even with a global reset setting <code>box-sizing: border-box</code>, the flex item refused to shrink below the intrinsic width of its longest unbreakable line.</p>
+
+            <h2 id="border-box">When border-box is only half the contract</h2>
+
+            <p>Most of us learn the CSS box model as a static onion: content at the center, then padding, border, and margin. In reality, those four layers behave differently depending on whether a box is sizing itself from the outside in - constrained by a parent track - or from the inside out, driven by its children's minimum content width.</p>
+
+            <!-- Pull quote: a blockquote with a rule on the left -->
+            <blockquote class="pull-quote">
+              <p>“Border-box tells a container how to account for its own padding and border; it does not grant permission to ignore the minimum size of what lives inside it.”</p>
+            </blockquote>
+
+            <p>In a standard block formatting context, an overflow container simply clips or scrolls. Inside CSS Grid and Flexbox, however, the default minimum size on the main axis is <code>auto</code> rather than <code>0</code>. That single default is the quiet reason so many carefully proportioned layouts fracture when real copy replaces placeholder strings.</p>
+
+            <figure class="article-figure">
+              <img src="img/figure.jpg" alt="A small framed panel sitting inside two larger frames, showing how layers nest." width="636" height="400">
+              <figcaption>Figure 1: Content, padding, and border layers negotiate space differently under intrinsic flex sizing.</figcaption>
+            </figure>
+
+            <h2 id="min-width">Restoring predictable tracks with min-width</h2>
+
+            <p>Once you see the browser's negotiation clearly, the fix stops feeling like a superstition. By explicitly resetting the minimum inline size on the grid or flex track, you hand control back to the outer layout geometry before inner scroll containers take over.</p>
+
+            <!-- Code block: keep the markup simple, style it with CSS -->
+            <pre class="code-block"><code>.article-column {
+  box-sizing: border-box;
+  min-width: 0; /* Allow track to shrink below intrinsic child width */
+  max-width: 680px;
+  padding-inline: 1.5rem;
+}</code></pre>
+
+            <p>Before reaching for negative margins or brittle width calculations, three quiet habits keep nested boxes honest across any viewport:</p>
+
+            <ul class="article-list">
+              <li>Prefer <code>minmax(0, 1fr)</code> over bare <code>1fr</code> whenever a grid track holds preformatted code or long URLs.</li>
+              <li>Keep borders and padding on the same element that owns the <code>border-box</code> declaration rather than splitting them across wrappers.</li>
+              <li>Test every narrow reading column with an unbroken monospace string early in layout review.</li>
+            </ul>
+
+          </div>
+
+          <!-- Contents sidebar -->
+          <aside class="article-aside">
+            <p class="aside-title">In this article</p>
+            <nav class="toc" aria-label="In this article">
+              <a class="toc__link is-active" href="#border-box">When border-box is only half the contract</a>
+              <a class="toc__link" href="#min-width">Restoring predictable tracks with min-width</a>
+            </nav>
+          </aside>
+
+        </div>
+      </div>
+
+    </article>
+
+    <!-- ============ Read next ============ -->
+    <section class="read-next" aria-labelledby="read-next-title">
+      <div class="container">
+
+        <div class="read-next__head">
+          <h2 class="section-label" id="read-next-title">Read next</h2>
+          <a class="text-link" href="#">All issues</a>
+        </div>
+
+        <div class="card-grid">
+
+          <article class="card">
+            <a class="card__media" href="#">
+              <img src="img/card-layout.jpg" alt="Metal type sorts in a wooden case." width="400" height="225">
+            </a>
+            <p class="eyebrow">Layout</p>
+            <h3 class="card__title"><a href="#">Subgrid and the quiet return of editorial baselines</a></h3>
+            <p class="card__meta">5 min read</p>
+          </article>
+
+          <article class="card">
+            <a class="card__media" href="#">
+              <img src="img/card-typography.jpg" alt="An open book showing two pages of dense text." width="400" height="225">
+            </a>
+            <p class="eyebrow">Typography</p>
+            <h3 class="card__title"><a href="#">Optical sizing in variable serifs for long-form reading</a></h3>
+            <p class="card__meta">8 min read</p>
+          </article>
+
+          <article class="card">
+            <a class="card__media" href="#">
+              <img src="img/card-css.jpg" alt="A keyboard and mouse photographed in black and white." width="400" height="225">
+            </a>
+            <p class="eyebrow">CSS</p>
+            <h3 class="card__title"><a href="#">Designing component rhythm with container query units</a></h3>
+            <p class="card__meta">6 min read</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container">
+
+      <div class="footer-top">
+
+        <div class="footer-brand">
+          <a class="wordmark" href="#">GRAIN</a>
+          <p class="footer-brand__text">An independent journal on design systems, CSS architecture, and calm front-end craft. One essay every Thursday.</p>
+
+          <!-- Newsletter form: works without JavaScript, the action is a placeholder -->
+          <form class="subscribe-form" id="subscribe" action="#" method="post">
+            <label class="subscribe-form__label" for="email">Email address</label>
+            <div class="subscribe-form__row">
+              <input class="subscribe-form__input" id="email" name="email" type="email" placeholder="reader@domain.com" autocomplete="email" required>
+              <button class="button" type="submit">Subscribe</button>
+            </div>
+          </form>
+        </div>
+
+        <nav class="footer-columns" aria-label="Footer">
+          <div class="footer-column">
+            <p class="footer-column__title">Sections</p>
+            <a href="#">CSS</a>
+            <a href="#">Layout</a>
+            <a href="#">Typography</a>
+            <a href="#">Systems</a>
+          </div>
+          <div class="footer-column">
+            <p class="footer-column__title">Magazine</p>
+            <a href="#">About</a>
+            <a href="#">Colophon</a>
+            <a href="#">Write for us</a>
+            <a href="#">Issue archive</a>
+          </div>
+          <div class="footer-column">
+            <p class="footer-column__title">Connect</p>
+            <a href="#">RSS Feed</a>
+            <a href="#">Mastodon</a>
+            <a href="#">GitHub</a>
+            <a href="#">Contact</a>
+          </div>
+        </nav>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 GRAIN Magazine. Set in Crimson Pro &amp; Commissioner.</p>
+        <p>Issue No. 42</p>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

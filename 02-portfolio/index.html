@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omar Khaled - Front-end engineer</title>
+  <meta name="description" content="Front-end developer specializing in resilient design systems, keyboard-first web applications, and sub-second product experiences built with clean semantic code.">
+
+  <!-- Fonts live in fonts/ so the page works offline. -->
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+
+      <a class="brand" href="#top">
+        <span class="brand__mark" aria-hidden="true">OK</span>
+        <span class="brand__name">Omar Khaled</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="button button--primary" href="#contact">Hire me</a>
+
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="about">
+      <div class="container hero__inner">
+
+        <div class="hero__text">
+          <h1>I build fast,<br>accessible interfaces.</h1>
+          <p class="hero__lede">Front-end developer specializing in resilient design systems, keyboard-first web applications, and sub-second product experiences built with clean semantic code.</p>
+
+          <div class="hero__actions">
+            <a class="button button--primary" href="#work">View work</a>
+            <a class="button button--ghost" href="#">Download CV</a>
+          </div>
+        </div>
+
+        <!-- Profile card: photo, name, role, availability -->
+        <aside class="profile-card">
+          <img class="profile-card__photo" src="img/portrait.jpg" alt="Portrait illustration of Omar Khaled" width="460" height="520">
+          <div class="profile-card__meta">
+            <div>
+              <p class="profile-card__name">Omar Khaled</p>
+              <p class="profile-card__role">Front-end Engineer</p>
+            </div>
+            <span class="pill pill--status">Available</span>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ============ Stats ============ -->
+    <section class="stats" aria-label="Career in numbers">
+      <div class="container stats__inner">
+        <div class="stat">
+          <span class="stat__value">8+</span>
+          <span class="stat__label">Years of experience</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">34</span>
+          <span class="stat__label">Projects shipped</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">19</span>
+          <span class="stat__label">Clients worldwide</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Selected work ============ -->
+    <section class="work" id="work">
+      <div class="container">
+
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Selected work</h2>
+            <p class="section-lede">Six production interfaces engineered for speed, clarity, and accessibility.</p>
+          </div>
+          <p class="section-note">2023 &mdash; 2026</p>
+        </div>
+
+        <div class="work-grid">
+
+          <article class="work-card">
+            <a class="work-card__media" href="#">
+              <img src="img/work-kite-ledger.jpg" alt="Kite Ledger treasury dashboard" width="600" height="373">
+            </a>
+            <div class="work-card__head">
+              <h3><a href="#">Kite Ledger</a></h3>
+              <span class="work-card__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+            </div>
+            <p class="work-card__text">Treasury workspace with keyboard-navigable financial tables.</p>
+            <ul class="tags">
+              <li>TypeScript</li>
+              <li>WCAG AA</li>
+            </ul>
+          </article>
+
+          <article class="work-card">
+            <a class="work-card__media" href="#">
+              <img src="img/work-noor-docs.jpg" alt="Noor Docs API reference page" width="600" height="373">
+            </a>
+            <div class="work-card__head">
+              <h3><a href="#">Noor Docs</a></h3>
+              <span class="work-card__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+            </div>
+            <p class="work-card__text">Interactive API reference and live request playground.</p>
+            <ul class="tags">
+              <li>Next.js</li>
+              <li>MDX</li>
+            </ul>
+          </article>
+
+          <article class="work-card">
+            <a class="work-card__media" href="#">
+              <img src="img/work-qaf-system.jpg" alt="Qaf UI System component documentation" width="600" height="373">
+            </a>
+            <div class="work-card__head">
+              <h3><a href="#">Qaf UI System</a></h3>
+              <span class="work-card__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+            </div>
+            <p class="work-card__text">Multi-brand accessible primitives for 14 product squads.</p>
+            <ul class="tags">
+              <li>React</li>
+              <li>Aria Kit</li>
+            </ul>
+          </article>
+
+          <article class="work-card">
+            <a class="work-card__media" href="#">
+              <img src="img/work-masar-transit.jpg" alt="Masar Transit departure board" width="600" height="373">
+            </a>
+            <div class="work-card__head">
+              <h3><a href="#">Masar Transit</a></h3>
+              <span class="work-card__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+            </div>
+            <p class="work-card__text">Low-bandwidth commuter departure board and route finder.</p>
+            <ul class="tags">
+              <li>Preact</li>
+              <li>Offline PWA</li>
+            </ul>
+          </article>
+
+          <article class="work-card">
+            <a class="work-card__media" href="#">
+              <img src="img/work-atlas-vitals.jpg" alt="Atlas Vitals performance dashboard" width="600" height="373">
+            </a>
+            <div class="work-card__head">
+              <h3><a href="#">Atlas Vitals</a></h3>
+              <span class="work-card__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+            </div>
+            <p class="work-card__text">Real-user Core Web Vitals telemetry and trace explorer.</p>
+            <ul class="tags">
+              <li>SVG Charts</li>
+              <li>Web Workers</li>
+            </ul>
+          </article>
+
+          <article class="work-card">
+            <a class="work-card__media" href="#">
+              <img src="img/work-bayan-editor.jpg" alt="Bayan Editor bilingual writing interface" width="600" height="373">
+            </a>
+            <div class="work-card__head">
+              <h3><a href="#">Bayan Editor</a></h3>
+              <span class="work-card__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+            </div>
+            <p class="work-card__text">Bilingual RTL/LTR markdown studio for editorial teams.</p>
+            <ul class="tags">
+              <li>ProseMirror</li>
+              <li>RTL Support</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Core skills ============ -->
+    <section class="skills" id="skills">
+      <div class="container skills__inner">
+        <h2 class="skills__title">Core skills</h2>
+        <ul class="skills__list">
+          <li>TypeScript</li>
+          <li>React</li>
+          <li>Next.js</li>
+          <li>Tailwind CSS</li>
+          <li>Web Accessibility</li>
+          <li>Design Systems</li>
+          <li>Web Performance</li>
+          <li>Automated Testing</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="contact" id="contact">
+      <div class="container">
+
+        <div class="section-head section-head--contact">
+          <div>
+            <h2 class="section-title">Let&rsquo;s work together</h2>
+            <p class="section-lede">Available for select product engineering engagements and design system audits.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+
+          <!-- Form: no back end, the action is a placeholder -->
+          <form class="contact-form" action="#" method="post">
+            <div class="field-row">
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" placeholder="Your full name" autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Share a brief overview of your project, timeline, and goals."></textarea>
+            </div>
+
+            <button class="button button--primary" type="submit">Send message</button>
+          </form>
+
+          <div class="contact-aside">
+
+            <div class="contact-card">
+              <p class="contact-card__label">Direct email</p>
+              <div class="contact-card__row">
+                <a class="contact-card__value" href="mailto:omar@omarkhaled.dev">omar@omarkhaled.dev</a>
+                <span class="contact-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <p class="contact-card__label">Elsewhere</p>
+              <ul class="elsewhere">
+                <li>
+                  <a href="#">GitHub
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                  </a>
+                </li>
+                <li>
+                  <a href="#">LinkedIn
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                  </a>
+                </li>
+                <li>
+                  <a href="#">X / Twitter
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>&copy; 2026 Omar Khaled. Built with semantic HTML &amp; accessible CSS.</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+</body>
+</html>

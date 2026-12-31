@@ -1,0 +1,34 @@
+/* The three web fonts used on this page.
+
+   Each file is stored in fonts/ next to this stylesheet, so the page works
+   offline and loads nothing from a font CDN.
+
+   Instrument Sans and Wix Madefor Display are variable fonts: one file
+   covers every weight from 400 to 700, which is why a single @font-face
+   block per family is enough. Source Code Pro is a single 500 weight.
+
+   All three are licensed under the SIL Open Font License. */
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/instrument-sans-var.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Wix Madefor Display";
+  src: url("fonts/wix-madefor-display-var.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Code Pro";
+  src: url("fonts/source-code-pro-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}

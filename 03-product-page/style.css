@@ -1,0 +1,1195 @@
+/* ============================================================
+   Aero One — product page
+   ------------------------------------------------------------
+   The stylesheet follows the page from top to bottom:
+
+     1.  Design tokens and a small reset
+     2.  Shared pieces (page shell, buttons, section titles)
+     3.  Header
+     4.  Product hero: gallery, buy box, price, options, buttons
+     5.  Features strip
+     6.  Specifications and box contents
+     7.  Customer reviews
+     8.  Related products
+     9.  Footer
+     10. Responsive rules (tablet and phone)
+   ============================================================ */
+
+/* ============================================================
+   1. Design tokens and reset
+   ============================================================ */
+
+:root {
+  /* Surfaces, darkest first */
+  --surface: #14161a;
+  --surface-low: #1a1c20;
+  --surface-container: #21242a;
+
+  /* Lines */
+  --outline: #2f3035;
+  --outline-strong: #45474b;
+
+  /* Text */
+  --on-surface: #f2f2ef;
+  --on-surface-variant: #aaabb0;
+
+  /* The one accent colour on the page: buttons and badges only */
+  --accent: #c6f24e;
+  --on-accent: #14161a;
+
+  /* Finish swatches */
+  --swatch-obsidian: #1e2025;
+  --swatch-titanium: #8a8f98;
+  --swatch-sand: #c8c2b6;
+
+  /* Shape and rhythm */
+  --radius: 4px;
+  --gutter-xs: 4px;
+  --gutter-sm: 8px;
+  --gutter-md: 16px;
+  --gutter-lg: 24px;
+  --gutter-xl: 32px;
+  --page-padding: 60px;
+  --page-width: 1440px;
+
+  /* Type */
+  --font-headline: "Wix Madefor Display", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Visible keyboard focus everywhere, and never on a mouse click */
+:focus-visible {
+  outline: 2px solid var(--on-surface);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   2. Shared pieces
+   ============================================================ */
+
+/* The page column: centred, capped at 1440px, 60px of air each side */
+.shell {
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--page-padding);
+}
+
+/* Section headings share one size: 24px Wix Madefor Display */
+.section-title {
+  font-family: var(--font-headline);
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gutter-sm);
+  width: 100%;
+  padding: 14px var(--gutter-lg);
+  border-radius: var(--radius);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  font-weight: 600;
+}
+
+.button svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Lime is reserved for the main action and the badges */
+.button--primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.button--primary:hover {
+  background: #d4fa6d;
+}
+
+.button--secondary {
+  background: var(--surface-low);
+  border: 1px solid var(--outline-strong);
+  color: var(--on-surface);
+}
+
+.button--secondary:hover {
+  border-color: var(--on-surface-variant);
+}
+
+/* Star rows: five small filled stars */
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--on-surface);
+}
+
+.stars svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.stars--small svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ============================================================
+   3. Header
+   ============================================================ */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--surface);
+  border-bottom: 1px solid var(--outline);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gutter-lg);
+  height: 64px;
+}
+
+.site-header__start,
+.site-header__end {
+  display: flex;
+  align-items: center;
+}
+
+.site-header__start {
+  gap: var(--gutter-xl);
+}
+
+.site-header__end {
+  gap: var(--gutter-md);
+}
+
+/* Wordmark: wide letterspacing, uppercase, headline face */
+.wordmark {
+  font-family: var(--font-headline);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--gutter-lg);
+}
+
+.site-nav__link {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+}
+
+.site-nav__link:hover,
+.site-nav__link.is-current {
+  color: var(--on-surface);
+}
+
+/* Search field with the icon sitting inside it */
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 256px;
+}
+
+.search__icon {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: var(--on-surface-variant);
+  pointer-events: none;
+}
+
+.search__input {
+  width: 100%;
+  padding: 8px 12px 8px 36px;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  background: var(--surface-low);
+  color: var(--on-surface);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.search__input::placeholder {
+  color: var(--on-surface-variant);
+}
+
+.search__input:focus {
+  outline: none;
+  border-color: var(--on-surface);
+}
+
+/* Cart button with the lime count badge in the corner */
+.cart {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  background: var(--surface-low);
+  color: var(--on-surface);
+}
+
+.cart:hover {
+  border-color: var(--outline-strong);
+}
+
+.cart svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cart__count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   4. Product hero
+   ============================================================ */
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gutter-xl);
+  align-items: start;
+  padding: 48px 0;
+}
+
+/* Gallery takes seven of the twelve columns */
+.hero__media {
+  grid-column: span 7;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-md);
+}
+
+.hero__frame {
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  background: var(--surface-low);
+  overflow: hidden;
+}
+
+.hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Four small images under the main one */
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gutter-md);
+}
+
+.thumb {
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  background: var(--surface-low);
+  overflow: hidden;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb:hover {
+  border-color: var(--outline-strong);
+}
+
+/* The selected thumbnail keeps a light border */
+.thumb.is-current {
+  border-color: var(--on-surface);
+}
+
+/* Buy box: the remaining five columns */
+.buybox {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-lg);
+  padding-left: var(--gutter-md);
+}
+
+.buybox__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-sm);
+  padding-bottom: var(--gutter-lg);
+  border-bottom: 1px solid var(--outline);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+.buybox__title {
+  font-family: var(--font-headline);
+  font-size: 48px;
+  line-height: 54px;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.buybox__lede {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--on-surface-variant);
+  text-wrap: pretty;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: var(--gutter-sm);
+  padding-top: var(--gutter-xs);
+}
+
+.rating__score {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.rating__count {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--on-surface-variant);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.rating__count:hover {
+  color: var(--on-surface);
+}
+
+/* Price line: current price, struck-through old price, discount badge */
+.price {
+  display: flex;
+  align-items: center;
+  gap: var(--gutter-md);
+}
+
+.price__now {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.price__was {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+
+.price__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* One labelled choice: finish or quantity */
+.option {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-sm);
+}
+
+.option__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.option__name {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+
+.option__value {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+/* Colour swatches: the chosen one wears a light ring */
+.swatches {
+  display: flex;
+  align-items: center;
+  gap: var(--gutter-md);
+}
+
+.swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.swatch--obsidian {
+  background: var(--swatch-obsidian);
+  border: 1px solid var(--outline-strong);
+}
+
+.swatch--titanium {
+  background: var(--swatch-titanium);
+}
+
+.swatch--sand {
+  background: var(--swatch-sand);
+}
+
+.swatch:hover {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--outline-strong);
+}
+
+.swatch.is-current {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--on-surface);
+}
+
+/* Quantity stepper: minus, number, plus in one bordered box */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  width: 144px;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  background: var(--surface-low);
+}
+
+.stepper__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--on-surface);
+}
+
+.stepper__button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.stepper__button:hover {
+  background: var(--surface-container);
+}
+
+.stepper__value {
+  flex: 1;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.buybox__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-sm);
+  padding-top: var(--gutter-xs);
+}
+
+/* Delivery and returns note under the buttons */
+.delivery {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gutter-sm);
+  padding-top: var(--gutter-md);
+  border-top: 1px solid var(--outline);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--on-surface-variant);
+  text-wrap: pretty;
+}
+
+.delivery svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   5. Features strip
+   ============================================================ */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter-xl);
+  padding: 48px 0;
+  border-top: 1px solid var(--outline);
+  border-bottom: 1px solid var(--outline);
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gutter-md);
+}
+
+.feature__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  background: var(--surface-low);
+}
+
+.feature__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.feature__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-xs);
+}
+
+.feature__title {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.feature__text {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--on-surface-variant);
+  text-wrap: pretty;
+}
+
+/* ============================================================
+   6. Specifications and box contents
+   ============================================================ */
+
+.specs {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gutter-xl);
+  padding: 64px 0;
+  border-bottom: 1px solid var(--outline);
+}
+
+.specs__table {
+  grid-column: span 7;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-lg);
+}
+
+.specs__box {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-lg);
+  padding-left: var(--gutter-lg);
+}
+
+/* Spec rows: quiet label on the left, mono value on the right */
+.specs table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid var(--outline);
+}
+
+.specs th,
+.specs td {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--outline);
+  text-align: left;
+  vertical-align: top;
+}
+
+.specs th {
+  width: 40%;
+  padding-right: var(--gutter-lg);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  color: var(--on-surface-variant);
+}
+
+.specs td {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* What is in the box: a checklist with thin dividers */
+.checklist {
+  border-top: 1px solid var(--outline);
+}
+
+.checklist li {
+  display: flex;
+  align-items: center;
+  gap: var(--gutter-md);
+  padding: 16px 0;
+  border-bottom: 1px solid var(--outline);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.checklist__check {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   7. Customer reviews
+   ============================================================ */
+
+.reviews {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-xl);
+  padding: 64px 0;
+  border-bottom: 1px solid var(--outline);
+}
+
+.reviews__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-lg);
+}
+
+.reviews__lede {
+  margin-top: var(--gutter-xs);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--on-surface-variant);
+}
+
+/* The average score card */
+.score {
+  display: flex;
+  align-items: center;
+  gap: var(--gutter-md);
+  align-self: flex-start;
+  padding: var(--gutter-md);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  background: var(--surface-low);
+}
+
+.score__value {
+  font-family: var(--font-mono);
+  font-size: 48px;
+  line-height: 54px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.score__detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-xs);
+}
+
+.score__count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter-lg);
+  align-items: stretch;
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--gutter-md);
+  padding: var(--gutter-lg);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  background: var(--surface-low);
+}
+
+.review__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gutter-sm);
+  margin-bottom: var(--gutter-md);
+}
+
+.review__date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+.review__text {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--on-surface-variant);
+  text-wrap: pretty;
+}
+
+.review__footer {
+  padding-top: var(--gutter-md);
+  border-top: 1px solid var(--outline);
+}
+
+.review__author {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+/* ============================================================
+   8. Related products
+   ============================================================ */
+
+.related {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-xl);
+  padding: 64px 0;
+}
+
+.related__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gutter-lg);
+  align-items: stretch;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-md);
+  padding: var(--gutter-md);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  background: var(--surface-low);
+}
+
+.card:hover {
+  border-color: var(--outline-strong);
+}
+
+.card__image {
+  display: block;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius);
+  background: var(--surface-container);
+  overflow: hidden;
+}
+
+.card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--gutter-sm);
+}
+
+.card__name {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.card__price {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   9. Footer
+   ============================================================ */
+
+.site-footer {
+  border-top: 1px solid var(--outline);
+  background: var(--surface-low);
+}
+
+.site-footer .shell {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gutter-xl);
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--outline);
+}
+
+.footer__links {
+  grid-column: span 8;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gutter-lg);
+}
+
+.footer__column ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-xs);
+}
+
+.footer__heading {
+  margin-bottom: var(--gutter-sm);
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.footer__column a {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--on-surface-variant);
+}
+
+.footer__column a:hover {
+  color: var(--on-surface);
+}
+
+.footer__newsletter {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-sm);
+}
+
+.footer__note {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--on-surface-variant);
+  text-wrap: pretty;
+}
+
+.subscribe {
+  display: flex;
+  align-items: center;
+  gap: var(--gutter-sm);
+  padding-top: var(--gutter-xs);
+}
+
+.subscribe__input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--outline-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--on-surface);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.subscribe__input::placeholder {
+  color: var(--on-surface-variant);
+}
+
+.subscribe__input:focus {
+  outline: none;
+  border-color: var(--on-surface);
+}
+
+.subscribe__button {
+  flex-shrink: 0;
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  font-weight: 600;
+}
+
+.subscribe__button:hover {
+  background: #d4fa6d;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--gutter-md);
+  padding-top: 32px;
+}
+
+.wordmark--small {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.footer__legal {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+
+/* ============================================================
+   10. Responsive rules
+   ============================================================ */
+
+/* Small laptops: the review score card moves beside the heading */
+@media (min-width: 768px) {
+  .reviews__head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .footer__bottom {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Tablets: drop the twelve-column grids to simple stacks */
+@media (max-width: 1024px) {
+  :root {
+    --page-padding: 24px;
+  }
+
+  .hero,
+  .specs {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__media,
+  .buybox,
+  .specs__table,
+  .specs__box {
+    grid-column: auto;
+  }
+
+  .buybox,
+  .specs__box {
+    padding-left: 0;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+    gap: var(--gutter-lg);
+  }
+
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .related__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__links {
+    grid-column: auto;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--gutter-xl) var(--gutter-lg);
+  }
+
+  .footer__newsletter {
+    grid-column: auto;
+  }
+}
+
+/* Phones: the header keeps the wordmark and the cart only */
+@media (max-width: 640px) {
+  .site-nav,
+  .search {
+    display: none;
+  }
+
+  .buybox__title {
+    font-size: 40px;
+    line-height: 46px;
+  }
+
+  .related__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__links {
+    grid-template-columns: 1fr;
+  }
+}
